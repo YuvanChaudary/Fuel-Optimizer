@@ -1,0 +1,39 @@
+# Local secrets & environment files
+.env
+.env.*
+!.env.example
+
+# Python bytecode & caches
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Test & coverage caches
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Logs & local databases
+*.log
+*.sqlite3
+db.sqlite3
+
+# IDE & OS metadata
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+*.tmp
+*.bak
+*.swp
+
+# Raw / bulk OPIS assessment CSV files excluded from public redistribution
+# (place fuel-prices-for-be-assessment.csv locally in data/ to re-run full preprocessing)
+data/fuel-prices-for-be-assessment.csv
+data/unresolved_stations.csv
+data/geocoding_excluded.csv
