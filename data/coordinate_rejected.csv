@@ -1,0 +1,2 @@
+OPIS Truckstop ID,Truckstop Name,Original_Address,City,State,Match_Status,Match_Type,Matched_Address,Longitude,Latitude,Tiger_Line_ID,Side,Geocode_Source,Geocode_Precision,Geocode_Confidence,Raw_Response_Reference,Validation_Category,Validation_Reason
+72350,7-ELEVEN #34709,504 N CREGO RD,Dekalb,IL,No_Match,,,,,,,US_Census_Bureau_Batch_Geocoder,unknown,,data/census_geocoding_raw/batch_001_response_20261205T122653Z.csv,rejected,no_match

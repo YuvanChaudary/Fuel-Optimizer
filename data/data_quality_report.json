@@ -1,0 +1,83 @@
+{
+  "source_audit": {
+    "raw_total_rows": 8151,
+    "raw_valid_id_rows": 8151,
+    "raw_unique_opis_ids": 6738,
+    "raw_duplicate_excess_rows": 1413,
+    "missing_values_by_column": {
+      "OPIS Truckstop ID": 0,
+      "Truckstop Name": 0,
+      "Address": 0,
+      "City": 0,
+      "State": 0,
+      "Rack ID": 0,
+      "Retail Price": 0
+    },
+    "invalid_opis_id_count": 0,
+    "invalid_price_count": 0,
+    "non_positive_price_count": 0,
+    "placeholder_address_count": 1,
+    "mojibake_row_count": 1
+  },
+  "geographic_classification": {
+    "canadian_rows_excluded": 620,
+    "canadian_unique_opis_ids": 112,
+    "us_total_rows_before_deduplication": 7531,
+    "unexpected_state_rows": 0,
+    "unexpected_state_codes": []
+  },
+  "us_deduplication": {
+    "us_unique_opis_ids": 6626,
+    "us_duplicate_excess_rows": 905,
+    "us_duplicate_id_groups": 568,
+    "us_rows_belonging_to_duplicate_ids": 1473,
+    "us_invalid_opis_rows_excluded": 0,
+    "us_groups_with_multiple_names": 227,
+    "us_groups_with_multiple_prices": 487,
+    "identity_conflict_groups": 0,
+    "identity_conflict_rows": 0,
+    "deduplicated_us_station_count": 6626,
+    "price_eligible_us_station_count": 6626
+  },
+  "coordinate_enrichment": {
+    "enrichment_file_supplied": true,
+    "enrichment_records_count": 3,
+    "duplicate_enrichment_id_count": 0,
+    "duplicate_enrichment_ids": [],
+    "accepted_coordinate_station_count": 3,
+    "unresolved_station_count": 6623,
+    "unresolved_missing_enrichment_count": 0,
+    "unresolved_missing_coordinates_count": 6623,
+    "unresolved_invalid_coordinate_count": 0,
+    "unresolved_invalid_latitude_count": 0,
+    "unresolved_invalid_longitude_count": 0,
+    "unresolved_unsupported_region_count": 0,
+    "unresolved_missing_or_invalid_price_count": 0,
+    "unresolved_duplicate_enrichment_count": 0
+  },
+  "output_reconciliation": {
+    "clean_output_rows": 3,
+    "unresolved_output_rows": 6623,
+    "conflicting_output_rows": 0,
+    "unexpected_state_output_rows": 0
+  },
+  "processing_info": {
+    "input_file_name": "fuel-prices-for-be-assessment.csv",
+    "processing_timestamp": "2026-12-05T12:46:25.153134+00:00",
+    "script_version": "1.0.0-milestone1",
+    "deduplication_rules": "Group recognized US records by OPIS Truckstop ID; verify consistency of Address, City, State, and Rack ID (exclude conflicting ID groups entirely); raw_duplicate_excess_rows = raw_valid_id_rows - raw_unique_opis_ids.",
+    "price_selection_rule": "Select minimum valid positive Retail Price per non-conflicting OPIS Truckstop ID; stations without a valid positive price are placed in unresolved_stations.csv with reason 'missing_or_invalid_price'. No timestamp exists; optimistic snapshot.",
+    "name_selection_rule": "max(names, key=lambda name: (len(name), name))",
+    "coordinate_validation_method": "Finite numeric Latitude in [-90, 90], Longitude in [-180, 180], and rectangular CONUS bounding-box check (not an exact US land or state-polygon boundary check).",
+    "conus_bounding_box": {
+      "min_lat": 24.396308,
+      "max_lat": 49.384358,
+      "min_lon": -124.848974,
+      "max_lon": -66.885444
+    },
+    "warnings": [
+      "Detected 1 row(s) with placeholder punctuation-only Address (e.g. ','): 70745",
+      "Detected 1 row(s) with encoding mojibake in text fields: 71108"
+    ]
+  }
+}

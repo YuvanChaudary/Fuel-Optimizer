@@ -1,0 +1,255 @@
+{
+  "phase": "B1_source_data_audit_and_address_classification",
+  "generated_at_utc": "2026-12-05T12:23:48.602324+00:00",
+  "source_csv": {
+    "path": "data/fuel-prices-for-be-assessment.csv",
+    "sha256": "c704371f141ded9c54df6c32d488a0ba2ceb589f88c936c967daa5330e0cd241",
+    "modified": false
+  },
+  "reconciliation": {
+    "deduplicated_us_stations_total": 6626,
+    "duplicate_opis_ids_count": 0,
+    "eligible_for_census_count": 4,
+    "excluded_from_census_count": 6622,
+    "eligible_plus_excluded": 6626,
+    "reconciles_to_6626": true
+  },
+  "classification_counts": {
+    "standard_street_address": 4,
+    "highway_exit_address": 3756,
+    "incomplete_address": 1300,
+    "placeholder_address": 1,
+    "ambiguous_address": 1565,
+    "other": 0
+  },
+  "eligible_stations_all": [
+    {
+      "OPIS Truckstop ID": "67682",
+      "Truckstop Name": "CASEYS #2739",
+      "Address": "1323 E MAIN ST",
+      "City": "Beloit",
+      "State": "KS",
+      "Classification": "standard_street_address",
+      "Classification_Reason": "Numbered street address with standard street suffix; eligible for US Census batch geocoding."
+    },
+    {
+      "OPIS Truckstop ID": "70549",
+      "Truckstop Name": "ALLSUPS CONVENIENCE STORE #2194",
+      "Address": "214 PLAINS HIGHWAY",
+      "City": "Denver City",
+      "State": "TX",
+      "Classification": "standard_street_address",
+      "Classification_Reason": "Numbered street address with standard street suffix; eligible for US Census batch geocoding."
+    },
+    {
+      "OPIS Truckstop ID": "71774",
+      "Truckstop Name": "CASEYS #4292",
+      "Address": "1020 5TH ST",
+      "City": "Carrollton",
+      "State": "IL",
+      "Classification": "standard_street_address",
+      "Classification_Reason": "Numbered street address with standard street suffix; eligible for US Census batch geocoding."
+    },
+    {
+      "OPIS Truckstop ID": "72350",
+      "Truckstop Name": "7-ELEVEN #34709",
+      "Address": "504 N CREGO RD",
+      "City": "Dekalb",
+      "State": "IL",
+      "Classification": "standard_street_address",
+      "Classification_Reason": "Numbered street address with standard street suffix; eligible for US Census batch geocoding."
+    }
+  ],
+  "category_samples": {
+    "highway_exit_address": [
+      {
+        "OPIS Truckstop ID": "7",
+        "Truckstop Name": "WOODSHED OF BIG CABIN",
+        "Address": "I-44, EXIT 283 & US-69",
+        "City": "Big Cabin",
+        "State": "OK",
+        "Classification": "highway_exit_address",
+        "Classification_Reason": "Interstate/highway exit reference (not a standard street address for Census batch geocoding)."
+      },
+      {
+        "OPIS Truckstop ID": "9",
+        "Truckstop Name": "KWIK TRIP #796",
+        "Address": "I-94, EXIT 143 & US-12 & SR-21",
+        "City": "Tomah",
+        "State": "WI",
+        "Classification": "highway_exit_address",
+        "Classification_Reason": "Interstate/highway exit reference (not a standard street address for Census batch geocoding)."
+      },
+      {
+        "OPIS Truckstop ID": "20",
+        "Truckstop Name": "PILOT TRAVEL CENTER #1243",
+        "Address": "I-8, EXIT 119 & SR-85",
+        "City": "Gila Bend",
+        "State": "AZ",
+        "Classification": "highway_exit_address",
+        "Classification_Reason": "Interstate/highway exit reference (not a standard street address for Census batch geocoding)."
+      },
+      {
+        "OPIS Truckstop ID": "28",
+        "Truckstop Name": "LITTLEFIELD EXPRESS #2",
+        "Address": "I-540, EXIT 12 & US-71",
+        "City": "Fort Smith",
+        "State": "AR",
+        "Classification": "highway_exit_address",
+        "Classification_Reason": "Interstate/highway exit reference (not a standard street address for Census batch geocoding)."
+      },
+      {
+        "OPIS Truckstop ID": "36",
+        "Truckstop Name": "SHENANDOAH TRUCK CENTER",
+        "Address": "I-81, EXIT 273 & SR-703/SR-292",
+        "City": "Mount Jackson",
+        "State": "VA",
+        "Classification": "highway_exit_address",
+        "Classification_Reason": "Interstate/highway exit reference (not a standard street address for Census batch geocoding)."
+      }
+    ],
+    "incomplete_address": [
+      {
+        "OPIS Truckstop ID": "35",
+        "Truckstop Name": "ACI TRUCK STOP",
+        "Address": "US-46",
+        "City": "Columbia",
+        "State": "NJ",
+        "Classification": "incomplete_address",
+        "Classification_Reason": "Bare highway, state route, or road name with no street number, exit, or cross-street."
+      },
+      {
+        "OPIS Truckstop ID": "75",
+        "Truckstop Name": "Good 2 Go #709",
+        "Address": "US-50",
+        "City": "Montrose",
+        "State": "CO",
+        "Classification": "incomplete_address",
+        "Classification_Reason": "Bare highway, state route, or road name with no street number, exit, or cross-street."
+      },
+      {
+        "OPIS Truckstop ID": "77",
+        "Truckstop Name": "OASIS TRAVEL PLAZA",
+        "Address": "US-13",
+        "City": "Laurel",
+        "State": "DE",
+        "Classification": "incomplete_address",
+        "Classification_Reason": "Bare highway, state route, or road name with no street number, exit, or cross-street."
+      },
+      {
+        "OPIS Truckstop ID": "127",
+        "Truckstop Name": "CIRCLE K #4700095",
+        "Address": "US-41",
+        "City": "Henderson",
+        "State": "KY",
+        "Classification": "incomplete_address",
+        "Classification_Reason": "Bare highway, state route, or road name with no street number, exit, or cross-street."
+      },
+      {
+        "OPIS Truckstop ID": "207",
+        "Truckstop Name": "MARATHON",
+        "Address": "SR-32",
+        "City": "Sardinia",
+        "State": "OH",
+        "Classification": "incomplete_address",
+        "Classification_Reason": "Bare highway, state route, or road name with no street number, exit, or cross-street."
+      }
+    ],
+    "ambiguous_address": [
+      {
+        "OPIS Truckstop ID": "79",
+        "Truckstop Name": "DELAWARE TRUCK PLAZA",
+        "Address": "US-13 & US-40",
+        "City": "New Castle",
+        "State": "DE",
+        "Classification": "ambiguous_address",
+        "Classification_Reason": "Highway or road intersection without a street number (junction-level reference only)."
+      },
+      {
+        "OPIS Truckstop ID": "174",
+        "Truckstop Name": "Hop-In Food Stores",
+        "Address": "US-59 & SR-224",
+        "City": "Nacogdoches",
+        "State": "TX",
+        "Classification": "ambiguous_address",
+        "Classification_Reason": "Highway or road intersection without a street number (junction-level reference only)."
+      },
+      {
+        "OPIS Truckstop ID": "243",
+        "Truckstop Name": "SAVE",
+        "Address": "US-41 & SR-10",
+        "City": "Lake Village",
+        "State": "IN",
+        "Classification": "ambiguous_address",
+        "Classification_Reason": "Highway or road intersection without a street number (junction-level reference only)."
+      },
+      {
+        "OPIS Truckstop ID": "267",
+        "Truckstop Name": "CORNER MARKET #117",
+        "Address": "SR-154 & SR-129",
+        "City": "Dodge City",
+        "State": "KS",
+        "Classification": "ambiguous_address",
+        "Classification_Reason": "Highway or road intersection without a street number (junction-level reference only)."
+      },
+      {
+        "OPIS Truckstop ID": "292",
+        "Truckstop Name": "PETES #56",
+        "Address": "US-169 & CR-5000",
+        "City": "Cherryvale",
+        "State": "KS",
+        "Classification": "ambiguous_address",
+        "Classification_Reason": "Highway or road intersection without a street number (junction-level reference only)."
+      }
+    ],
+    "standard_street_address": [
+      {
+        "OPIS Truckstop ID": "67682",
+        "Truckstop Name": "CASEYS #2739",
+        "Address": "1323 E MAIN ST",
+        "City": "Beloit",
+        "State": "KS",
+        "Classification": "standard_street_address",
+        "Classification_Reason": "Numbered street address with standard street suffix; eligible for US Census batch geocoding."
+      },
+      {
+        "OPIS Truckstop ID": "70549",
+        "Truckstop Name": "ALLSUPS CONVENIENCE STORE #2194",
+        "Address": "214 PLAINS HIGHWAY",
+        "City": "Denver City",
+        "State": "TX",
+        "Classification": "standard_street_address",
+        "Classification_Reason": "Numbered street address with standard street suffix; eligible for US Census batch geocoding."
+      },
+      {
+        "OPIS Truckstop ID": "71774",
+        "Truckstop Name": "CASEYS #4292",
+        "Address": "1020 5TH ST",
+        "City": "Carrollton",
+        "State": "IL",
+        "Classification": "standard_street_address",
+        "Classification_Reason": "Numbered street address with standard street suffix; eligible for US Census batch geocoding."
+      },
+      {
+        "OPIS Truckstop ID": "72350",
+        "Truckstop Name": "7-ELEVEN #34709",
+        "Address": "504 N CREGO RD",
+        "City": "Dekalb",
+        "State": "IL",
+        "Classification": "standard_street_address",
+        "Classification_Reason": "Numbered street address with standard street suffix; eligible for US Census batch geocoding."
+      }
+    ],
+    "placeholder_address": [
+      {
+        "OPIS Truckstop ID": "70745",
+        "Truckstop Name": "CASEYS #3752",
+        "Address": ",",
+        "City": "Mountain Lake",
+        "State": "MN",
+        "Classification": "placeholder_address",
+        "Classification_Reason": "Empty or punctuation-only placeholder address."
+      }
+    ]
+  }
+}
