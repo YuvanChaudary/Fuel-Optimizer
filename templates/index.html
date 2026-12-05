@@ -1,0 +1,221 @@
+{% load static %}<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Spotter Fuel Optimizer — CONUS Route &amp; Fuel Planner</title>
+  <link
+    rel="icon"
+    type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230f766e'/%3E%3Ctext x='16' y='21' text-anchor='middle' font-family='Arial,sans-serif' font-size='14' font-weight='700' fill='%23ffffff'%3ESF%3C/text%3E%3C/svg%3E"
+  />
+  <link
+    rel="stylesheet"
+    href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+    integrity="sha384-sHL9NAb7lN7rfvG5lfHpm643Xkcjzp4jFvuavGOndn6pjVqS6ny56CAt3nsEVT4H"
+    crossorigin="anonymous"
+  />
+  <link rel="stylesheet" href="{% static 'css/styles.css' %}" />
+</head>
+<body
+  data-api-url="{{ api_optimize_url }}"
+  data-tile-url="{{ map_tile_url }}"
+  data-tile-attribution="{{ map_tile_attribution }}"
+  data-tile-max-zoom="{{ map_tile_max_zoom }}"
+>
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="brand-group">
+        <span class="brand-mark" aria-hidden="true">SF</span>
+        <div>
+          <h1 class="app-title">Spotter Fuel Optimizer</h1>
+          <p class="app-subtitle">CONUS Route &amp; Fuel-Stop Cost Optimization Dashboard</p>
+        </div>
+      </div>
+      <div class="header-meta">
+        <span class="scope-pill">CONUS Only &middot; EPSG:5070</span>
+        <span id="status-badge" class="status-badge status-idle" aria-live="polite">Ready</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="dashboard-layout">
+    <aside class="sidebar-column" aria-label="Route inputs and optimization results">
+      <section class="panel" aria-labelledby="input-heading">
+        <div class="panel-header">
+          <h2 id="input-heading" class="panel-title">Route &amp; Vehicle Inputs</h2>
+          <div class="preset-actions">
+            <button type="button" class="btn-link" id="preset-short-btn" title="Austin to Dallas (reachable on starting fuel)">Austin &rarr; Dallas</button>
+            <button type="button" class="btn-link" id="preset-long-btn" title="Austin to Chicago (requires refuelling)">Austin &rarr; Chicago</button>
+          </div>
+        </div>
+
+        <form id="optimize-form" novalidate>
+          <fieldset class="field-group">
+            <legend>Starting Location (WGS84)</legend>
+            <div class="field-row">
+              <label class="field">
+                <span>Latitude</span>
+                <input id="start-lat" name="start_lat" type="number" step="any" value="30.2672" required />
+              </label>
+              <label class="field">
+                <span>Longitude</span>
+                <input id="start-lng" name="start_lng" type="number" step="any" value="-97.7431" required />
+              </label>
+            </div>
+          </fieldset>
+
+          <fieldset class="field-group">
+            <legend>Destination (WGS84)</legend>
+            <div class="field-row">
+              <label class="field">
+                <span>Latitude</span>
+                <input id="finish-lat" name="finish_lat" type="number" step="any" value="32.7767" required />
+              </label>
+              <label class="field">
+                <span>Longitude</span>
+                <input id="finish-lng" name="finish_lng" type="number" step="any" value="-96.7970" required />
+              </label>
+            </div>
+          </fieldset>
+
+          <fieldset class="field-group">
+            <legend>Vehicle &amp; Corridor Parameters</legend>
+            <div class="field-row">
+              <label class="field">
+                <span>MPG</span>
+                <input id="vehicle-mpg" name="mpg" type="number" step="any" min="0.01" value="{{ defaults.mpg|floatformat:-2 }}" required />
+              </label>
+              <label class="field">
+                <span>Tank Capacity (gal)</span>
+                <input id="tank-capacity" name="tank_capacity_gallons" type="number" step="any" min="0.01" value="{{ defaults.tank_capacity_gallons|floatformat:-2 }}" required />
+              </label>
+            </div>
+            <div class="field-row">
+              <label class="field">
+                <span>Starting Fuel (gal)</span>
+                <input id="starting-fuel" name="starting_fuel_gallons" type="number" step="any" min="0" value="{{ defaults.starting_fuel_gallons|floatformat:-2 }}" required />
+              </label>
+              <label class="field">
+                <span>Corridor Width (mi)</span>
+                <input id="corridor-miles" name="corridor_miles" type="number" step="any" min="0.01" value="{{ defaults.corridor_miles|floatformat:-2 }}" required />
+              </label>
+            </div>
+          </fieldset>
+
+          <div id="validation-banner" class="alert alert-error hidden" role="alert"></div>
+
+          <button id="optimize-btn" type="submit" class="btn-primary">
+            <span id="optimize-spinner" class="spinner hidden" aria-hidden="true"></span>
+            <span id="optimize-btn-label">Optimize Route</span>
+          </button>
+        </form>
+      </section>
+
+      <section id="error-panel" class="panel alert alert-error hidden" role="alert" aria-live="assertive">
+        <div class="alert-header">
+          <strong id="error-title">Optimization Error</strong>
+          <code id="error-code" class="error-code-pill"></code>
+        </div>
+        <p id="error-message" class="alert-body"></p>
+      </section>
+
+      <section id="results-section" class="results-stack hidden" aria-label="Optimization Results">
+        <section id="warnings-panel" class="panel alert alert-warning hidden" aria-live="polite">
+          <strong class="alert-title">Data Quality &amp; Dataset Notices</strong>
+          <ul id="warnings-list" class="warnings-list"></ul>
+        </section>
+
+        <section class="panel" aria-labelledby="accounting-heading">
+          <h2 id="accounting-heading" class="panel-title">Fuel Accounting</h2>
+          <div class="kpi-grid">
+            <div class="kpi-card kpi-accent">
+              <span class="kpi-label">En-Route Cost</span>
+              <strong id="acc-purchase-cost" class="kpi-value">--</strong>
+            </div>
+            <div class="kpi-card">
+              <span class="kpi-label">En-Route Purchased</span>
+              <strong id="acc-gallons-purchased" class="kpi-value">--</strong>
+            </div>
+            <div class="kpi-card">
+              <span class="kpi-label">Ending Fuel</span>
+              <strong id="acc-ending-fuel" class="kpi-value">--</strong>
+            </div>
+          </div>
+          <dl class="metric-list">
+            <div class="metric-item"><dt>Starting Fuel</dt><dd id="acc-starting-fuel">--</dd></div>
+            <div class="metric-item"><dt>Fuel Consumed</dt><dd id="acc-fuel-consumed">--</dd></div>
+            <div class="metric-item"><dt>Initial Tank Cost Included</dt><dd id="acc-initial-included">--</dd></div>
+          </dl>
+        </section>
+
+        <section class="panel" aria-labelledby="route-heading">
+          <h2 id="route-heading" class="panel-title">Route Summary</h2>
+          <dl class="metric-list">
+            <div class="metric-item"><dt>Route Distance</dt><dd id="route-distance">--</dd></div>
+            <div class="metric-item"><dt>Estimated Duration</dt><dd id="route-duration">--</dd></div>
+          </dl>
+        </section>
+
+        <section class="panel" aria-labelledby="stops-heading">
+          <div class="panel-header">
+            <h2 id="stops-heading" class="panel-title">Fuel Stops</h2>
+            <span id="stops-count-badge" class="count-pill">0</span>
+          </div>
+          <div id="fuel-stops-container" class="stops-list"></div>
+        </section>
+
+        <section class="panel" aria-labelledby="waypoints-heading">
+          <div class="panel-header">
+            <h2 id="waypoints-heading" class="panel-title">Planning Waypoints</h2>
+            <span id="waypoints-count-badge" class="count-pill">0</span>
+          </div>
+          <ol id="waypoints-list" class="waypoints-list"></ol>
+        </section>
+
+        <section class="panel" aria-labelledby="quality-heading">
+          <h2 id="quality-heading" class="panel-title">Data Quality &amp; Performance</h2>
+          <dl class="metric-list">
+            <div class="metric-item"><dt>Verified Stations</dt><dd id="dq-verified-count">--</dd></div>
+            <div class="metric-item"><dt>Corridor Candidates</dt><dd id="dq-candidate-count">--</dd></div>
+            <div class="metric-item"><dt>Dataset Version</dt><dd id="dq-dataset-version">--</dd></div>
+            <div class="metric-item"><dt>Cache Hit</dt><dd id="perf-cache-hit">--</dd></div>
+            <div class="metric-item"><dt>Routing API Calls</dt><dd id="perf-routing-calls">--</dd></div>
+            <div class="metric-item"><dt>Processing Time</dt><dd id="perf-time-ms">--</dd></div>
+          </dl>
+        </section>
+      </section>
+    </aside>
+
+    <section class="map-column" aria-label="Interactive Route Map">
+      <div class="map-card">
+        <div class="map-toolbar">
+          <span class="map-toolbar-title">Route &amp; Fuel Corridor Map</span>
+          <div class="map-legend" aria-label="Map Legend">
+            <span class="legend-item"><i class="swatch swatch-start"></i>Start</span>
+            <span class="legend-item"><i class="swatch swatch-finish"></i>Destination</span>
+            <span class="legend-item"><i class="swatch swatch-stop"></i>Fuel Stop</span>
+            <span class="legend-item"><i class="swatch swatch-waypoint"></i>Waypoint</span>
+            <span class="legend-item"><i class="swatch swatch-route"></i>Route</span>
+          </div>
+        </div>
+        <div id="map-tile-notice" class="map-tile-notice hidden" role="status" aria-live="polite"></div>
+        <div id="map-container" class="map-canvas" role="region" aria-label="Leaflet Route Map"></div>
+        <div id="map-loading-overlay" class="map-loading hidden" aria-hidden="true">
+          <div class="loading-pill">
+            <span class="spinner" aria-hidden="true"></span>
+            <span>Optimizing route &amp; fuel stops&hellip;</span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script
+    src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+    integrity="sha384-cxOPjt7s7Iz04uaHJceBmS+qpjv2JkIHNVcuOrM+YHwZOmJGBXI00mdUXEq65HTH"
+    crossorigin="anonymous"
+  ></script>
+  <script type="module" src="{% static 'js/app.js' %}"></script>
+</body>
+</html>
